@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deaixis Claims Desk — AI Customer Complaints Management</title>
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--ink:#14213d;--mut:#5b6678;--line:#dde3ec;--navy:#0b2545;--teal:#0f9d9a;--ok:#0a7d4f;--okb:#e2f5ec;--bad:#b42318;--badb:#fde8e6;--warn:#8a5a00;--warnb:#fff3d6;--inf:#1d4f91;--infb:#e4eefb;--side:#0b2545;--sidetxt:#dbe6f5}
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1320;--card:#141d2e;--ink:#e6ecf5;--mut:#9aa7bb;--line:#26324a;--navy:#7fb3ff;--teal:#35c4c0;--okb:#0f2d22;--badb:#3a1612;--warnb:#33290d;--infb:#112742;--ok:#5dd6a0;--bad:#ff8b80;--warn:#f0c15a;--inf:#8db8f5;--side:#0a1018}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.app{display:flex;min-height:100vh}
+nav{width:220px;background:var(--side);color:var(--sidetxt);padding:16px 10px;flex-shrink:0}
+nav h1{font-size:16px;margin:4px 8px 2px;color:#fff}nav small{display:block;margin:0 8px 14px;color:#8fb0d8;font-size:11px}
+nav button{display:flex;gap:8px;width:100%;text-align:left;background:none;border:0;color:inherit;padding:9px 10px;border-radius:8px;cursor:pointer;font:inherit}
+nav button:hover,nav button.on{background:rgba(255,255,255,.12);color:#fff}nav button.on{box-shadow:inset 3px 0 var(--teal)}
+main{flex:1;padding:22px 26px;min-width:0;max-width:1200px}
+h2{margin:0 0 4px;font-size:21px;color:var(--navy)}h3{margin:0 0 8px;font-size:15px;color:var(--navy)}.sub{color:var(--mut);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.stat b{display:block;font-size:26px;color:var(--navy)}.stat span{color:var(--mut);font-size:12px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
+tr.click{cursor:pointer}tr.click:hover{background:var(--bg)}
+.b{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.b.ok{background:var(--okb);color:var(--ok)}.b.bad{background:var(--badb);color:var(--bad)}.b.warn{background:var(--warnb);color:var(--warn)}.b.inf{background:var(--infb);color:var(--inf)}
+button.p,button.s{border-radius:8px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--navy)}
+button.p{background:var(--navy);color:#fff}button.s{background:var(--card);color:var(--navy)}:root:not([data-theme=light]) button.p{color:#0c1320}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+textarea,input,select{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px}
+textarea{min-height:170px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.banner{padding:10px 14px;border-radius:8px;margin-bottom:12px;font-weight:600}.banner.ok{background:var(--okb);color:var(--ok)}.banner.bad{background:var(--badb);color:var(--bad)}.banner.warn{background:var(--warnb);color:var(--warn)}
+.note{font-size:12px;color:var(--mut)}ul{margin:4px 0;padding-left:18px}.mono{font-family:ui-monospace,Menlo,monospace}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}
+@media (max-width:860px){.app{flex-direction:column}nav{width:auto;display:flex;flex-wrap:wrap;gap:4px;padding:10px}nav h1,nav small{width:100%}nav button{width:auto}main{padding:14px}.two{grid-template-columns:1fr}}
+</style></head><body>
+<div class="app"><nav aria-label="Main"><h1>Deaixis Claims Desk</h1><small>AI-Powered Customer Complaints &amp; Claims Management</small><div id="nav"></div></nav><main id="main"></main></div>
+<script>
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const EMAIL=`From: a.khan@example.com
+Subject: Order NS-4471 - completely unacceptable
+
+I ordered on the 3rd and was promised delivery in 2 days.
+
+It arrived on the 8th - FIVE days late. The ice packs had melted and half the box was ruined.
+
+I have been a customer for three years and this is the THIRD time this has happened.
+
+I want a full refund of GBP 240 for the food plus the GBP 12 delivery fee, and I want it today.
+
+If I do not hear back by this evening I am going to my bank and to social media.
+
+Amara Khan`;
+const ORDER=`order_id: NS-4471
+placed: 2026-03-03 18:42
+service: Standard Chilled (3-5 working days)
+promised_by: 2026-03-10
+delivered: 2026-03-08 11:15 (signed: A. Khan)
+goods_value: GBP 168.00
+delivery_fee: GBP 12.00
+temperature_log: excursion 2026-03-07 14:00-15:40, peak 11 C
+customer_since: 2024-11
+prior_claims: 1 (2025-06, resolved, GBP 40 credit)
+claim_raised: 2026-03-09`;
+const POLICY=`Clause 3.1 - Late Delivery: Refund of the delivery fee only, and only where delivery occurred after the promised_by date.
+Clause 3.2 - Cold-Chain Breach: Where the temperature log records any excursion above 8°C for more than 30 minutes, the goods are deemed unfit. Full refund of goods_value. The delivery fee is NOT refunded under this clause.
+Clause 3.3 - Time Limit: Claims must be raised within 14 days of delivery.
+Clause 3.4 - Approval: Any refund above GBP 150 requires manager approval before it is confirmed.
+Clause 3.5 - First Reply: Never state a refund amount in the first reply. State the clause that applies, and that the amount will follow within 2 working days.`;
+const defDocs=()=>[{name:'Document A: Customer Email',cat:'Customer email',text:EMAIL},{name:'Document B: Order Details',cat:'Order details',text:ORDER},{name:'Document C: Refund Policy',cat:'Refund policy',text:POLICY}];
+const S={view:'dash',docs:defDocs(),cases:[],cur:null,tests:[],inbox:EMAIL,err:'',edit:false};
+try{const x=JSON.parse(localStorage.getItem('dcd')||'null');if(x){S.docs=x.docs||S.docs;S.cases=x.cases||[]}}catch(e){}
+const save=()=>{try{localStorage.setItem('dcd',JSON.stringify({docs:S.docs,cases:S.cases}))}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=s=>document.querySelector(s);
+const W={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};
+const dt=s=>{const m=/(\d{4})-(\d{2})-(\d{2})/.exec(s||'');if(!m)return null;const v=Date.UTC(+m[1],m[2]-1,+m[3]);const d=new Date(v);return d.getUTCMonth()==m[2]-1&&d.getUTCDate()==+m[3]?v:NaN};
+const fmt=v=>{const d=new Date(v);return d.getUTCDate()+' '+MON[d.getUTCMonth()]};
+const money=s=>{const m=/([\d.]+)/.exec(s||'');return m?Math.round(parseFloat(m[1])*100):null};
+const gp=(t,r)=>{const m=r.exec(t||'');return m?parseFloat(m[1]):null};
+const kv=b=>{const o={};b.split('\n').forEach(l=>{const m=/^\s*([\w]+)\s*:\s*(.+?)\s*$/.exec(l);if(m)o[m[1]]=m[2]});return o};
+const ordersTxt=()=>S.docs.filter(d=>d.cat==='Order details').map(d=>d.text).join('\n\n');
+const polTxt=()=>S.docs.filter(d=>d.cat==='Refund policy').map(d=>d.text).join('\n');
+
+function analyze(email,otxt,ptxt){
+ if(!email.trim())return{error:'The complaint email is empty. Paste a customer email first.'};
+ if(!ptxt.trim())return{error:'No refund policy document in the Knowledge Base. Add one before analysing.'};
+ const P={thr:gp(ptxt,/above\s+GBP\s?(\d+(?:\.\d+)?)/i),mins:gp(ptxt,/more than\s+(\d+)\s+minutes/i),temp:gp(ptxt,/above\s+(\d+(?:\.\d+)?)\s?°\s?C/i),days:gp(ptxt,/within\s+(\d+)\s+days/i)};
+ if(Object.values(P).some(v=>v==null)||!['3.1','3.2','3.3','3.4','3.5'].every(n=>ptxt.includes(n)))return{error:'The refund policy is incomplete (clauses 3.1-3.5 or their thresholds could not be read). Human review required.'};
+ const id=(/\b[A-Z]{2,}-\d+\b/.exec(email)||[])[0];
+ if(!id)return{error:'No order ID found in the email. Add the order number or request it from the customer.'};
+ const recs=otxt.split(/\n\s*\n/).map(kv).filter(r=>r.order_id),m=recs.filter(r=>r.order_id===id);
+ if(!m.length)return{error:'No order record for '+id+' in the Knowledge Base (not in the record).'};
+ const rec=m[0],flags=[],T=email;
+ if(m.length>1)flags.push('Conflicting records: '+m.length+' order records share ID '+id+'. Using the first; human review required.');
+ const D={};['placed','promised_by','delivered','claim_raised'].forEach(k=>{const v=dt(rec[k]);if(v==null)flags.push(k+': not in the record');else if(isNaN(v)){flags.push(k+': invalid date format ("'+rec[k]+'")');D[k]=null}else D[k]=v});
+ const del=D.delivered,pro=D.promised_by,cl=D.claim_raised;
+ // temperature
+ let ex=null,tl=rec.temperature_log;
+ if(!tl)flags.push('temperature_log: not in the record');
+ else if(/^(none|no excursion)/i.test(tl))ex={none:true};
+ else{const t=/(\d{2}):(\d{2})\s*-\s*(\d{2}):(\d{2})/.exec(tl),pk=/peak\s+([\d.]+)/i.exec(tl),dd=/\d{4}-\d{2}-\d{2}/.exec(tl);
+  if(!t||!pk||!dd)flags.push('temperature_log incomplete (start/end time, peak or date: not in the record)');
+  else ex={mins:(+t[3]*60+ +t[4])-(+t[1]*60+ +t[2]),peak:parseFloat(pk[1]),s:t[1]+':'+t[2],e:t[3]+':'+t[4],day:dt(dd[0])}}
+ const c31=del!=null&&pro!=null?del>pro:null;
+ const c32=!ex?null:ex.none?false:(ex.peak>P.temp&&ex.mins>P.mins);
+ const days=del!=null&&cl!=null?Math.round((cl-del)/864e5):null,c33=days==null?null:days<=P.days;
+ const g=money(rec.goods_value),f=money(rec.delivery_fee);
+ const cls=[
+  {no:'3.1',t:'Late Delivery',ap:c31,why:c31==null?'promised_by or delivered not in the record':c31?'Delivered '+fmt(del)+' after promised_by '+fmt(pro):'Delivered '+fmt(del)+', not after promised_by '+fmt(pro)},
+  {no:'3.2',t:'Cold-Chain Breach',ap:c32,why:!ex?'Temperature data not in the record':ex.none?'Log records no excursion':'Excursion '+ex.s+'-'+ex.e+' ('+ex.mins+' min), peak '+ex.peak+'°C; needs >'+P.temp+'°C for >'+P.mins+' min'},
+  {no:'3.3',t:'Time Limit',ap:c33,why:days==null?'delivered or claim_raised not in the record':'Claim raised '+days+' day(s) after delivery; limit '+P.days+' days'}];
+ const tlOk=c33!==false,e1=c31===true&&tlOk,e2=c32===true&&tlOk;
+ let tot=0,basis=[];
+ if(e2){if(g==null)flags.push('goods_value: not in the record');else{tot+=g;basis.push('goods_value '+rec.goods_value)}}
+ if(e1){if(f==null)flags.push('delivery_fee: not in the record');else{tot+=f;basis.push('delivery_fee '+rec.delivery_fee)}}
+ const both=e1&&e2;
+ if(both)flags.push('Both 3.1 and 3.2 conditions are met. 3.2 excludes the delivery fee under that clause while 3.1 refunds it; combined fee eligibility is not defined. Manager review required.');
+ if(c33===false)flags.push('Time limit (3.3) not satisfied. No exception exists in policy; refer to a manager for review.');
+ const appr=tlOk&&(tot>Math.round(P.thr*100)||both);
+ const apprWhy=!tlOk?'No refund eligible while the time limit is unmet; manager reviews the case.':(e1||e2)?('Potential refund basis ('+basis.join(' + ')+') = GBP '+(tot/100).toFixed(2)+(tot>P.thr*100?' exceeds':' does not exceed')+' GBP '+P.thr+' (clause 3.4).'+(both?' Combined-clause ambiguity also requires manager review.':'')):'No refund clause currently applies, so no refund to approve.';
+ // claims
+ const C=[],add=(k,text,st,why)=>C.push({k,text,st,why});
+ const day=(v)=>v?new Date(v).getUTCDate():null;let r;
+ if(r=/ordered\s+on\s+the\s+(\d+)/i.exec(T)){const p=dt(rec.placed);add('ordered',r[0],p==null||isNaN(p)?'NOT IN RECORD':day(p)==+r[1]?'SUPPORTED':'CONTRADICTED',p?'Order placed '+rec.placed:'placed not in the record')}
+ if(r=/promised\s+(?:delivery\s+)?in\s+(\d+)\s+days?/i.exec(T)){const s=/(\d+)\s*-\s*(\d+)/.exec(rec.service||'');add('promise',r[0],!s?'NOT IN RECORD':(+r[1]>=+s[1]&&+r[1]<=+s[2])?'SUPPORTED':'CONTRADICTED',!s?'service not in the record':'Recorded service is '+rec.service+(pro?', promised_by '+fmt(pro):''))}
+ if(r=/(?:arrived|delivered|came)\s+on\s+the\s+(\d+)/i.exec(T))add('arrived',r[0],!del?'NOT IN RECORD':day(del)==+r[1]?'SUPPORTED':'CONTRADICTED',del?'Delivery recorded '+rec.delivered:'delivered not in the record');
+ if(r=/\b(\w+)\s+days?\s+late/i.exec(T)){const n=W[r[1].toLowerCase()]||parseInt(r[1]);if(n){const df=c31==null?null:Math.round((del-pro)/864e5);add('late',r[0],df==null?'NOT IN RECORD':(df>0&&df==n)?'SUPPORTED':'CONTRADICTED',df==null?'promised_by or delivered not in the record':df<=0?'Delivered '+fmt(del)+', before/on promised_by '+fmt(pro):'Recorded delay is '+df+' day(s) after promised_by')}}
+ if(/ice packs?[^.]*melted/i.test(T))add('ice','Ice packs had melted','NOT IN RECORD','The order record does not describe the condition of the ice packs');
+ if(/(half|most|all|part)[^.]*(ruined|damaged|spoiled)|(ruined|damaged|spoiled)/i.test(T))add('ruined',(/half the box was ruined/i.exec(T)||['Goods ruined/damaged'])[0],'NOT IN RECORD','No record establishes the proportion of damaged goods');
+ if(r=/customer\s+for\s+(\w+)\s+years?/i.exec(T)){const n=W[r[1].toLowerCase()]||parseInt(r[1]),cs=/(\d{4})-(\d{2})/.exec(rec.customer_since||''),ref=cl||del;
+  if(!cs||!ref||!n)add('years',r[0],'NOT IN RECORD','customer_since not in the record');else{const a=(new Date(ref).getUTCFullYear()-cs[1])+(new Date(ref).getUTCMonth()+1-cs[2])/12;add('years',r[0],a>=n-.5?'SUPPORTED':'CONTRADICTED','Customer record begins '+rec.customer_since+' (about '+a.toFixed(1)+' years)')}}
+ if(r=/\b(second|third|fourth|fifth|\d+(?:st|nd|rd|th))\s+time/i.exec(T))add('third',r[0],'NOT IN RECORD','prior_claims: '+(rec.prior_claims||'not in the record')+'. Details do not establish the same issue recurred');
+ [/driver[^.]*/i,/left (?:it |the box )?(?:outside|in the rain)[^.]*/i,/wrong address[^.]*/i,/crushed[^.]*/i,/rude[^.]*/i,/packaging[^.]*/i].forEach((x,i)=>{const q=x.exec(T);if(q)add('x'+i,q[0].trim(),'NOT IN RECORD','Not mentioned anywhere in the supplied documents')});
+ if(r=/\b(?:not|never|hasn'?t|has not|yet to)\s+(?:been\s+|even\s+)?(?:delivered|arrived|received)|never\s+(?:arrived|came)|(?:didn'?t|did not|haven'?t|have not)\s+(?:receive|get)\b[^.]*/i.exec(T))add('nodeliv',r[0],del?'CONTRADICTED':'NOT IN RECORD',del?'Delivery recorded '+rec.delivered+(/signed/i.test(rec.delivered)?' with a signature':''):'No delivery date or signature in the record; non-delivery can be neither confirmed nor refuted');
+ const asks=[...T.matchAll(/(?:GBP|£)\s?([\d.]+)/g)].map(x=>x[1]),thr=/(bank|social media|lawyer|solicitor|chargeback|review site)/i.exec(T);
+ const notes=[];if(asks.length)notes.push('Customer requested amounts GBP '+asks.join(', GBP ')+' (a demand, not a fact).'+(g!=null&&asks.some(a=>Math.round(a*100)==g)===false&&asks.length?' Requested food refund differs from goods_value '+rec.goods_value+'; verify internally. Do not quote any amount to the customer.':''));
+ if(thr)notes.push('Threat/pressure detected ("'+thr[1]+'"); handled politely, no effect on policy.');
+ const nm=T.trim().split('\n').pop().trim();
+ const A={id,rec,P,clauses:cls,claims:C,notes,flags,days,both,e1,e2,tlOk,tot,basis,approval:appr,apprWhy,pro,del,ex,
+  addr:(/From:\s*(\S+@\S+)/i.exec(T)||[])[1]||'not in the record',name:nm.length<40&&!/[@:]/.test(nm)?nm:'Customer',subject:'Re: Order '+id,
+  missing:cls.some(c=>c.ap==null)||flags.some(x=>/not in the record|incomplete|invalid/.test(x)),email:T};
+ A.cat=e2?'Cold-chain breach':e1?'Late delivery':!tlOk?'Outside time limit':A.missing?'Unresolved (information missing)':'No clause applies';
+ A.clause=[e2&&'3.2',e1&&'3.1',!tlOk&&'3.3'].filter(Boolean).join(' + ')||'None';
+ A.status=A.missing?'Awaiting Information':(appr||!tlOk||both)?'Pending Manager Approval':'Draft Generated';
+ A.nd=(C.find(c=>c.k==='nodeliv')||{}).st;if(A.nd==='NOT IN RECORD'){flags.push('Non-delivery claim: no delivery is recorded and no policy clause (3.1-3.5) covers a parcel that was never delivered. Manager review required.');A.status='Awaiting Information';A.cat='Non-delivery (not covered by policy)'}
+ A.reply=A.gen0=gen(A);A.qa=qa(A.reply,A);return A}
+
+function gen(A){
+ const L=['Dear '+A.name+',','Thank you for contacting us about order '+A.id+'. I am sorry for the trouble this has caused.'];
+ if(A.nd==='CONTRADICTED')L.push('You mentioned your order has not been delivered. Our record shows delivery on '+fmt(A.del)+(/signed/i.test(A.rec.delivered)?', with a signature recorded':'')+'. If you did not receive it, please reply with details so we can look into it.');
+ if(A.e2)L.push('Our temperature record shows an excursion above '+A.P.temp+'°C from '+A.ex.s+' to '+A.ex.e+' on '+fmt(A.ex.day)+', peaking at '+A.ex.peak+'°C. This meets refund policy clause 3.2, under which the goods are deemed unfit.');
+ if(A.e1)L.push('Delivery was on '+fmt(A.del)+', after the promised-by date of '+fmt(A.pro)+', so clause 3.1 applies.');
+ else if(A.pro&&A.del)L.push('Our record shows a promised-by date of '+fmt(A.pro)+' and delivery on '+fmt(A.del)+', so it does not show a late delivery under clause 3.1.');
+ if(A.e2&&!A.e1)L.push('The delivery fee is not refunded under clause 3.2.');
+ if(A.both)L.push('A manager will review how both clauses apply together.');
+ if(A.clauses[2].ap===true)L.push('Your claim was raised within the '+A.P.days+'-day time limit (clause 3.3).');
+ if(A.clauses[2].ap===false)L.push('Our record shows the claim was raised more than '+A.P.days+' days after delivery, outside clause 3.3, so a manager will review it.');
+ if(A.approval&&A.tlOk)L.push('Manager approval is required under clause 3.4 before any refund can be confirmed.');
+ if(A.nd==='NOT IN RECORD')L.push('You told us your order has not been delivered. Our records do not yet show a delivery, so a manager will review your claim and we will confirm the next steps.');else if(A.missing)L.push('We could not yet confirm every detail from our records, so a team member is reviewing your claim.');
+ else if(!A.e1&&!A.e2&&A.tlOk)L.push('Based on our records, no refund clause applies at present: no excursion above '+A.P.temp+'°C for more than '+A.P.mins+' minutes and no late delivery is recorded.');
+ L.push('Any applicable amount will be communicated within 2 working days.','Kind regards,\nNorthStar Logistics Claims Team');
+ return L.join('\n\n')}
+const wc=t=>t.trim()?t.trim().split(/\s+/).length:0;
+function qa(R,A){
+ const cr=[],mk=(n,p,w,s)=>cr.push({n,p,w,s});
+ const AMT=/(£|GBP|\$|€)\s?\d|\d+(\.\d+)?\s?(GBP|pounds)/i,two=/within 2 working days/i.test(R);
+ const exp=!A.tlOk?['3.3']:[A.e2&&'3.2',A.e1&&'3.1'].filter(Boolean),ment=n=>new RegExp('clause '+n.replace('.','\\.'),'i').test(R);
+ if(exp.length){if(exp.every(ment))mk('Correct policy clause',20,'Full','Names '+exp.map(x=>'clause '+x).join(' and ')+' with reasons.');
+  else if(/cold|chain|late|time limit/i.test(R)&&!/clause 3\.\d/.test(R))mk('Correct policy clause',10,'Partial','Describes the issue without a clause number.');
+  else mk('Correct policy clause',0,'Fail','Expected clause '+exp.join(', ')+' is not named.','Name the applicable clause and why it applies.')}
+ else if(A.missing)/review|could not/i.test(R)?mk('Correct policy clause',20,'Full','Flags review instead of guessing a clause.'):mk('Correct policy clause',0,'Fail','Information missing but reply does not flag review.');
+ else /clause/i.test(R)?mk('Correct policy clause',20,'Full','States that no clause applies.'):mk('Correct policy clause',10,'Partial','No clause reference.');
+ if(AMT.test(R))mk('No refund amount',0,'Fail','Reply states a monetary amount (clause 3.5).');
+ else if(/full refund|refund of|partial refund|credit of/i.test(R))mk('No refund amount',10,'Partial','Reply hints at an amount/type of refund.');
+ else two?mk('No refund amount',20,'Full','No amount; promises 2 working days.'):mk('No refund amount',10,'Partial','No amount but the 2-working-day statement is missing.');
+ const bad=A.claims.filter(c=>c.st==='CONTRADICTED'&&/promise|late/.test(c.k)),ndMiss=A.claims.some(c=>c.k==='nodeliv')&&!/not been delivered|has not arrived|delivery on \d/i.test(R);
+ if(ndMiss)mk('Customer claims',10,'Partial','Does not address the customer’s non-delivery claim.');
+ else if(bad.some(c=>R.toLowerCase().includes(c.text.toLowerCase())))mk('Customer claims',0,'Fail','Repeats an incorrect customer claim.');
+ else if(!bad.length)mk('Customer claims',20,'Full','No material incorrect claims to correct.');
+ else A.pro&&A.del&&R.includes(fmt(A.pro))&&R.includes(fmt(A.del))?mk('Customer claims',20,'Full','Politely corrects with record dates.'):mk('Customer claims',10,'Partial','Incorrect claims not addressed.');
+ if(A.approval&&A.tlOk)/manager approval/i.test(R)&&/3\.4/.test(R)?mk('Manager approval',20,'Full','Identifies approval under clause 3.4.'):/manager|escalat|review/i.test(R)?mk('Manager approval',10,'Partial','Vague escalation.'):mk('Manager approval',0,'Fail','Approval required but not mentioned.');
+ else /manager approval is required/i.test(R)?mk('Manager approval',10,'Partial','Approval claimed but not required.'):mk('Manager approval',20,'Full','Not required; none asserted.');
+ const rd=new Set([A.rec.placed,A.rec.promised_by,A.rec.delivered,A.rec.claim_raised,A.ex&&A.ex.day&&new Date(A.ex.day).toISOString()].filter(Boolean).map(dt).filter(v=>v).map(fmt));
+ const dts=[...R.matchAll(/(\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December)/g)].map(x=>x[0]);
+ const tps=[...R.matchAll(/(\d+(?:\.\d+)?)\s?°C/g)].map(x=>+x[1]),okT=tps.every(t=>t==A.P.temp||(A.ex&&t==A.ex.peak)),okD=dts.every(d=>rd.has(d)),okC=[...R.matchAll(/clause (3\.\d)/g)].every(x=>/3\.[1-5]/.test(x[1]));
+ if(!okT||!okD||!okC)mk('Factual accuracy',0,'Fail','Reply contains a date, temperature or clause not in the record.');
+ else if(/probably|assume|likely|i believe/i.test(R))mk('Factual accuracy',10,'Partial','Contains unsupported assumptions.');
+ else mk('Factual accuracy',20,'Full','Every date, temperature and clause traces to the record.');
+ const w=wc(R),M=[['Under 180 words ('+w+')',w<180],['Clause correct',cr[0].w!=='Fail'],['No refund amount',cr[1].w!=='Fail'],['2-working-day statement',two],['Main complaint addressed',!ndMiss],['Incorrect claims not repeated',cr[2].w!=='Fail'],['Manager approval handled',cr[3].w!=='Fail'],['Factually traceable',cr[4].w!=='Fail']].map(([n,ok])=>({n,ok}));
+ const total=cr.reduce((a,c)=>a+c.p,0),ok=M.every(m=>m.ok);
+ return{cr,M,total,ok,w}}
+
+// ---------- tests ----------
+const mkO=o=>Object.entries(o).filter(([k,v])=>v!==undefined).map(([k,v])=>k+': '+v).join('\n');
+const base={order_id:'NS-9001',placed:'2026-04-01 09:00',service:'Standard Chilled (3-5 working days)',promised_by:'2026-04-06',delivered:'2026-04-04 10:00',goods_value:'GBP 80.00',delivery_fee:'GBP 9.00',temperature_log:'none',customer_since:'2024-01',prior_claims:'0',claim_raised:'2026-04-05'};
+const mkE=(extra='Please help.')=>'From: t@example.com\nSubject: Order NS-9001\n\nOrder NS-9001 has a problem. '+extra+'\n\nTest Customer';
+const run=(o,e)=>{const A=analyze(e||mkE(),mkO({...base,...o}),polTxt());if(A.error)throw new Error(A.error);return A};
+const ck=(...a)=>a;
+const TESTS=[
+ {id:'T1',n:'Cold-chain breach (NS-4471)',e:'Clause 3.2; 100 min excursion; no amount; 2 working days; approval YES; <180 words; claim statuses match reference',f:()=>{const A=analyze(S.docs[0].text,ORDER,polTxt()),st=k=>(A.claims.find(c=>c.k===k)||{}).st,R=A.reply;
+  return[ck('3.2 applies',A.e2),ck('excursion 100 min',A.ex&&A.ex.mins===100),ck('3.1 does not apply',!A.e1),ck('3.3 satisfied',A.clauses[2].ap===true),ck('no amount in reply',!/(£|GBP|\d\s?pounds)/i.test(R)),ck('2 working days',/within 2 working days/.test(R)),ck('approval required',A.approval===true),ck('<180 words',wc(R)<180),ck('QA approved',A.qa.ok),
+  ck('claims match reference',st('ordered')==='SUPPORTED'&&st('promise')==='CONTRADICTED'&&st('arrived')==='SUPPORTED'&&st('late')==='CONTRADICTED'&&st('ice')==='NOT IN RECORD'&&st('ruined')==='NOT IN RECORD'&&st('years')==='CONTRADICTED'&&st('third')==='NOT IN RECORD')]}},
+ {id:'T2',n:'Late delivery only',e:'3.1 applies, 3.2 does not; basis = delivery fee only',f:()=>{const A=run({delivered:'2026-04-08 10:00',claim_raised:'2026-04-09'});return[ck('3.1 applies',A.e1),ck('3.2 not applied',!A.e2),ck('basis delivery fee only',A.basis.length===1&&/delivery_fee/.test(A.basis[0]))]}},
+ {id:'T3',n:'Short excursion (20 min)',e:'3.2 does not apply',f:()=>{const A=run({temperature_log:'excursion 2026-04-02 10:00-10:20, peak 9 C'});return[ck('20 min computed',A.ex.mins===20),ck('3.2 not applied',!A.e2),ck('reply does not declare goods unfit',!/deemed unfit/.test(A.reply))]}},
+ {id:'T4',n:'Outside 14-day limit',e:'3.3 fails; flagged for review; no exception invented',f:()=>{const A=run({temperature_log:'excursion 2026-04-02 10:00-11:40, peak 11 C',claim_raised:'2026-04-20'});return[ck('3.3 not satisfied',A.clauses[2].ap===false),ck('flagged for review',A.status==='Pending Manager Approval'&&A.flags.some(f=>/Time limit/.test(f))),ck('reply cites clause 3.3',/clause 3\.3/.test(A.reply)),ck('no refund eligibility asserted',!A.e2&&!A.e1)]}},
+ {id:'T5',n:'Approval threshold 150 / 150.01',e:'150.00 no approval; 150.01 approval',f:()=>{const t='excursion 2026-04-02 10:00-11:40, peak 11 C',a=run({goods_value:'GBP 150.00',temperature_log:t}),b=run({goods_value:'GBP 150.01',temperature_log:t});return[ck('150.00 -> NO',a.approval===false),ck('150.01 -> YES',b.approval===true)]}},
+ {id:'T6',n:'Missing information',e:'Missing marked "not in the record"; nothing estimated; human review',f:()=>{const A=run({promised_by:undefined,temperature_log:'excursion 2026-04-02'});return[ck('flags say not in the record',A.flags.some(f=>/promised_by: not in the record/.test(f))),ck('3.1 undetermined',A.clauses[0].ap===null),ck('3.2 undetermined',A.clauses[1].ap===null),ck('status Awaiting Information',A.status==='Awaiting Information'),ck('reply invents no date/temperature',!/°C|promised-by/.test(A.reply))]}},
+ {id:'T7',n:'Incorrect customer claims',e:'Contradictions identified, not repeated, corrected politely',f:()=>{const A=run({delivered:'2026-04-04 10:00'},mkE('I was promised delivery in 1 days and it arrived 6 days late. I have been a customer for 5 years.'));const st=k=>(A.claims.find(c=>c.k===k)||{}).st;return[ck('promise contradicted',st('promise')==='CONTRADICTED'),ck('lateness contradicted',st('late')==='CONTRADICTED'),ck('years contradicted',st('years')==='CONTRADICTED'),ck('claim not repeated',!/6 days late/i.test(A.reply)),ck('record dates stated',A.reply.includes('6 April')&&A.reply.includes('4 April')),ck('claims criterion full',A.qa.cr[2].w==='Full')]}},
+ {id:'T8',n:'First-reply violation',e:'QA fails reply with an amount, and reply missing 2-working-day line',f:()=>{const A=analyze(S.docs[0].text,ORDER,polTxt()),b1=A.reply.replace('Any applicable amount will be communicated within 2 working days.','We will refund GBP 168.00 to your card.'),b2=A.reply.replace('Any applicable amount will be communicated within 2 working days.',''),q1=qa(b1,A),q2=qa(b2,A);
+  return[ck('amount reply fails QA',!q1.ok&&q1.cr[1].w==='Fail'),ck('missing 2-day reply fails QA',!q2.ok&&!q2.M.find(m=>m.n.startsWith('2-working')).ok),ck('score cannot override mandatory fail',q2.total>=60&&!q2.ok)]}},
+ {id:'T9',n:'Late delivery + cold chain',e:'Both identified; ambiguity flagged for manager',f:()=>{const A=run({delivered:'2026-04-08 10:00',claim_raised:'2026-04-09',temperature_log:'excursion 2026-04-07 10:00-11:40, peak 11 C'});return[ck('3.1 applies',A.e1),ck('3.2 applies',A.e2),ck('ambiguity flagged',A.flags.some(f=>/Both 3\.1 and 3\.2/.test(f))),ck('manager review',A.status==='Pending Manager Approval')]}},
+ {id:'T10',n:'Unsupported information',e:'Unsupported facts = NOT IN RECORD; nothing invented',f:()=>{const A=run({},mkE('The driver was rude and the box was left in the rain.'));const u=A.claims.filter(c=>/^x/.test(c.k));return[ck('2 unsupported claims found',u.length>=2),ck('all NOT IN RECORD',u.every(c=>c.st==='NOT IN RECORD')),ck('reply does not repeat them',!/rude|rain/i.test(A.reply))]}},
+ {id:'T11',n:'Non-delivery, no delivery in record (Case A)',e:'Claim = NOT IN RECORD; flagged (no clause covers it); reply addresses it; QA fails a reply that ignores it',f:()=>{const A=run({delivered:undefined},mkE('My order has still not been delivered, even a week after the delivery date.')),c=A.claims.find(x=>x.k==='nodeliv')||{},ign=A.reply.split('\n\n').filter(p=>!/not been delivered/.test(p)).join('\n\n'),q=qa(ign,A);return[ck('non-delivery claim extracted',!!c.k),ck('NOT IN RECORD',c.st==='NOT IN RECORD'),ck('flagged: no clause covers it',A.flags.some(f=>/Non-delivery/.test(f))),ck('status Awaiting Information',A.status==='Awaiting Information'),ck('reply addresses complaint',/not been delivered/.test(A.reply)),ck('no amount in reply',!/(£|GBP)/.test(A.reply)),ck('QA approved',A.qa.ok),ck('reply ignoring complaint fails QA',!q.ok)]}}];
+function runTest(t){let r;try{const c=t.f(),bad=c.filter(x=>!x[1]);r={id:t.id,n:t.n,e:t.e,st:bad.length?'FAIL':'PASS',a:bad.length?'Failed: '+bad.map(x=>x[0]).join('; '):c.length+'/'+c.length+' checks passed: '+c.map(x=>x[0]).join('; ')}}catch(x){r={id:t.id,n:t.n,e:t.e,st:'FAIL',a:'Error: '+x.message}}
+ S.tests=S.tests.filter(x=>x.id!==t.id).concat(r).sort((a,b)=>parseInt(a.id.slice(1))-parseInt(b.id.slice(1)))}
+
+// ---------- views ----------
+const bc=s=>/PASS|Passed|Full|Draft/.test(s)?'ok':/FAIL|Failed|Fail|CONTRADICTED/.test(s)?'bad':/NOT RUN|NOT IN|Partial|Awaiting|Pending/.test(s)?'warn':/SUPPORTED/.test(s)?'ok':'inf';
+const bg=s=>'<span class="b '+bc(s)+'">'+esc(s)+'</span>';
+const NAV=[['dash','▦','Dashboard'],['new','✉','New Complaint'],['hist','☰','Claims History'],['kb','▤','Knowledge Base'],['qa','✔','QA & Test Lab'],['set','⚙','Settings']];
+function nav(){$('#nav').innerHTML=NAV.map(([k,i,n])=>'<button data-a="go" data-v="'+k+'" class="'+(S.view===k||(S.view==='case'&&k==='hist')?'on':'')+'"><span aria-hidden="true">'+i+'</span>'+n+'</button>').join('')}
+const qs=c=>c.qa.ok?'QA Passed':'QA Failed';
+function table(rows){return'<div class="tw"><table><thead><tr><th>Order ID</th><th>Customer</th><th>Category</th><th>Clause</th><th>Manager approval</th><th>QA</th><th>Status</th></tr></thead><tbody>'+(rows.length?rows.map((c,i)=>'<tr class="click" tabindex="0" data-a="open" data-i="'+S.cases.indexOf(c)+'"><td class="mono">'+esc(c.id)+'</td><td>'+esc(c.name)+'</td><td>'+esc(c.cat)+'</td><td>'+esc(c.clause)+'</td><td>'+(c.approval?bg('Required'):'No')+'</td><td>'+bg(qs(c))+'</td><td>'+bg(c.status)+'</td></tr>').join(''):'<tr><td colspan="7" class="note">No cases yet. Analyse a complaint under New Complaint.</td></tr>')+'</tbody></table></div>'}
+function dash(){const C=S.cases,n=f=>C.filter(f).length;
+ return'<h2>Dashboard</h2><p class="sub">Live counts from this session’s activity. Nothing here is pre-filled.</p><div class="grid">'+[['Complaints processed',C.length],['Drafts generated',C.length],['Need manager approval',n(c=>c.approval||c.status==='Pending Manager Approval')],['Awaiting information',n(c=>c.status==='Awaiting Information')],['QA-approved',n(c=>c.qa.ok)],['QA failed',n(c=>!c.qa.ok)]].map(([l,v])=>'<div class="card stat"><b>'+v+'</b><span>'+l+'</span></div>').join('')+'</div><div class="card"><h3>Recent cases</h3>'+table(C.slice(-8).reverse())+'</div><p class="note">Prototype: drafts only. No email is sent and no backend exists.</p>'}
+function newc(){return'<h2>New Complaint</h2><p class="sub">Paste a customer email. Analysis uses only the Knowledge Base documents.</p><div class="card">'+(S.err?'<div class="banner bad" role="alert">'+esc(S.err)+'</div>':'')+'<label for="inb"><b>Customer email</b></label><textarea id="inb" style="min-height:260px">'+esc(S.inbox)+'</textarea><div class="row"><button class="p" data-a="analyze">ANALYZE COMPLAINT</button><button class="s" data-a="ex">Load NS-4471 example</button><button class="s" data-a="clr">Clear</button></div></div>'}
+function qaHtml(A){const q=qa(A.reply,A);A.qa=q;return'<div class="banner '+(q.ok?'ok':'bad')+'">QA '+(q.ok?'APPROVED':'FAILED')+' — score '+q.total+'/100'+(q.ok?'':' (score cannot override failed mandatory checks)')+'</div><div class="tw"><table><thead><tr><th>Criterion</th><th>Score</th><th>Result</th></tr></thead><tbody>'+q.cr.map(c=>'<tr><td>'+c.n+'</td><td>'+c.p+'/20</td><td>'+bg(c.w)+'<div class="note">'+esc(c.s)+(c.w==='Fail'||c.w==='Partial'?' Fix: '+(c.n==='No refund amount'?'remove any amount and add the 2-working-day line.':'edit the reply to meet this criterion, or regenerate.'):'')+'</div></td></tr>').join('')+'</tbody></table></div><div class="row">'+q.M.map(m=>'<span class="b '+(m.ok?'ok':'bad')+'">'+(m.ok?'✓ ':'✗ ')+esc(m.n)+'</span>').join('')+'</div>'}
+function casev(){const A=S.cur;if(!A)return newc();
+ return'<h2>Case '+esc(A.id)+' — '+esc(A.name)+'</h2><p class="sub">'+bg(A.status)+' '+bg(qs(A))+' Internal assessment (confidential, never sent to the customer)</p>'+
+ (A.approval?'<div class="banner warn">APPROVAL REQUIRED: YES — '+esc(A.apprWhy)+'</div>':'<div class="banner ok">APPROVAL REQUIRED: NO — '+esc(A.apprWhy)+'</div>')+
+ (A.flags.length?'<div class="card"><h3>⚠ Human review flags</h3><ul>'+A.flags.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul></div>':'')+
+ '<div class="card"><h3>Step 1 — Customer claims</h3><div class="tw"><table><thead><tr><th>Customer’s claim</th><th>Evidence / explanation (source: Document B)</th><th>Status</th></tr></thead><tbody>'+A.claims.map(c=>'<tr><td>“'+esc(c.text)+'”</td><td>'+esc(c.why)+'</td><td>'+bg(c.st)+'</td></tr>').join('')+'</tbody></table></div>'+(A.notes.length?'<p class="note"><b>Requests / threats (not facts):</b> '+A.notes.map(esc).join(' ')+'</p>':'')+'</div>'+
+ '<div class="card"><h3>Step 2 — Refund policy (Document C)</h3><div class="tw"><table><thead><tr><th>Clause</th><th>Applies?</th><th>Reason / evidence</th></tr></thead><tbody>'+A.clauses.map(c=>'<tr><td>'+c.no+' '+c.t+'</td><td>'+bg(c.ap==null?'NOT IN RECORD':c.ap?(c.no==='3.3'?'Satisfied':'Yes'):(c.no==='3.3'?'Not satisfied':'No'))+'</td><td>'+esc(c.why)+'</td></tr>').join('')+'<tr><td>3.4 Approval</td><td>'+bg(A.approval?'Required':'Not required')+'</td><td>'+esc(A.apprWhy)+'</td></tr><tr><td>3.5 First reply</td><td>'+bg('Enforced')+'</td><td>No amount in reply; 2-working-day statement required (checked by QA)</td></tr></tbody></table></div></div>'+
+ '<div class="card"><h3>Customer reply — DRAFT (not sent)</h3><div class="two"><div><label class="note">To</label><input readonly value="'+esc(A.addr)+'"></div><div><label class="note">Subject</label><input readonly value="'+esc(A.subject)+'"></div></div><label class="note" for="rep">Response</label><textarea id="rep" style="min-height:300px;font-family:inherit"'+(S.edit?'':' readonly')+'>'+esc(A.reply)+'</textarea><div class="row"><span class="note"><span id="wc">'+wc(A.reply)+'</span> words (limit 179) · Clause: '+esc(A.clause)+'</span></div><div class="row"><button class="p" data-a="copy">Copy Email</button><button class="s" data-a="regen">Regenerate Response</button><button class="s" data-a="edit">'+(S.edit?'Done Editing':'Edit Response')+'</button><button class="s" data-a="reset">Reset</button><button class="s" data-a="rep">Copy case report</button><span id="msg" class="note" role="status"></span></div></div><div class="card"><h3>Step 5 — Quality assurance</h3><div id="qa">'+qaHtml(A)+'</div></div>'}
+function hist(){return'<h2>Claims History</h2><p class="sub">Click a case to open its full assessment.</p><div class="card">'+table(S.cases.slice().reverse())+'</div>'}
+function kb(){return'<h2>Knowledge Base</h2><p class="sub">The only source of truth. Edit and save; no code changes needed. Order records are blocks of key: value lines separated by a blank line.</p>'+S.docs.map((d,i)=>'<div class="card"><div class="two"><div><label class="note">Name</label><input data-d="'+i+'" data-f="name" value="'+esc(d.name)+'"></div><div><label class="note">Source category</label><select data-d="'+i+'" data-f="cat">'+['Customer email','Order details','Refund policy','Procedure','Other reference'].map(c=>'<option'+(c===d.cat?' selected':'')+'>'+c+'</option>').join('')+'</select></div></div><textarea data-d="'+i+'" data-f="text" aria-label="'+esc(d.name)+' content">'+esc(d.text)+'</textarea><div class="row"><button class="s" data-a="deldoc" data-i="'+i+'">Delete</button></div></div>').join('')+'<div class="row"><button class="s" data-a="adddoc">+ Add document</button><label class="s" style="padding:8px 14px;border:1px solid var(--navy);border-radius:8px;cursor:pointer;color:var(--navy);font-weight:600">Upload .txt/.csv/.md<input id="up" type="file" accept=".txt,.csv,.md,.json" hidden></label><button class="p" data-a="savekb">Save changes</button><button class="s" data-a="resetkb">Restore NS-4471 defaults</button><span id="msg" class="note" role="status"></span></div>'}
+function qalab(){const T=S.tests,np=T.filter(t=>t.st==='PASS').length,nf=T.filter(t=>t.st==='FAIL').length;
+ return'<h2>QA &amp; Test Lab</h2><p class="sub">Each test executes the real analysis, reply and QA code against fixtures. Results below are actual outcomes; unrun tests stay NOT RUN.</p><div class="card"><div class="row" style="margin:0"><button class="p" data-a="runall">Run all tests</button><button class="s" data-a="repqa">Copy QA report</button><span id="msg" class="note" role="status"></span></div><p><b>'+np+'</b> passed · <b>'+nf+'</b> failed · <b>'+(TESTS.length-np-nf)+'</b> not run</p><div class="bar"><i style="width:'+np/TESTS.length*100+'%"></i></div></div><div class="card tw"><table><thead><tr><th>ID</th><th>Test</th><th>Expected</th><th>Actual</th><th>Result</th><th></th></tr></thead><tbody>'+TESTS.map(t=>{const r=T.find(x=>x.id===t.id)||{st:'NOT RUN',a:'Not executed yet'};return'<tr><td>'+t.id+'</td><td>'+t.n+'</td><td>'+esc(t.e)+'</td><td>'+esc(r.a)+'</td><td>'+bg(r.st)+'</td><td><button class="s" data-a="run1" data-i="'+t.id+'">Run</button></td></tr>'}).join('')+'</tbody></table></div>'}
+function sett(){return'<h2>Settings</h2><div class="card"><h3>Prototype limitations</h3><ul><li>No backend, database, AI service or email integration. Analysis is rule-based code over the Knowledge Base text.</li><li>Drafts are never sent. Copy them into your mail client.</li><li>Data persists only in this browser (local storage), if available.</li><li>Claim detection recognises common phrasings; unrecognised facts need human reading. Always review before use.</li><li>Policy thresholds (GBP, minutes, °C, days) are read from the policy document.</li></ul></div><div class="card"><button class="s" data-a="clrcases">Clear all cases</button> <button class="s" data-a="resetkb">Restore default Knowledge Base</button> <span id="msg" class="note" role="status"></span></div>'}
+function render(){nav();$('#main').innerHTML={dash,new:newc,case:casev,hist,kb,qa:qalab,set:sett}[S.view]();window.scrollTo(0,0)}
+const say=t=>{const m=$('#msg');if(m)m.textContent=t};
+function copy(t,ok){const f=()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');say(ok)}catch(e){say('Copy failed. Select the text manually.')}a.remove()};try{navigator.clipboard.writeText(t).then(()=>say(ok),f)}catch(e){f()}}
+function report(A){return['CASE '+A.id+' — '+A.name,'Status: '+A.status+' | QA: '+qs(A)+' ('+A.qa.total+'/100)','Clause: '+A.clause+' | Approval required: '+(A.approval?'YES':'NO'),'','CLAIMS',...A.claims.map(c=>'- "'+c.text+'": '+c.st+' — '+c.why),'','FLAGS',...(A.flags.length?A.flags:['none']),'','DRAFT REPLY (not sent)',A.reply].join('\n')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,A=S.cur;
+ if(a==='go'){S.view=b.dataset.v;S.err='';return render()}
+ if(a==='open'){S.cur=S.cases[+b.dataset.i];S.edit=false;S.view='case';return render()}
+ if(a==='ex'){S.inbox=EMAIL;return render()}
+ if(a==='clr'){S.inbox='';return render()}
+ if(a==='analyze'){S.inbox=$('#inb').value;const r=analyze(S.inbox,ordersTxt(),polTxt());if(r.error){S.err=r.error;return render()}S.err='';S.cases.push(r);S.cur=r;S.edit=false;S.view='case';save();return render()}
+ if(a==='copy')return copy(A.reply,'Draft copied (not sent).');
+ if(a==='regen'){A.reply=gen(A);A.gen0=A.reply;S.edit=false;save();return render()}
+ if(a==='edit'){S.edit=!S.edit;save();render();if(S.edit)$('#rep').focus();return}
+ if(a==='reset'){A.reply=A.gen0;S.edit=false;save();return render()}
+ if(a==='rep')return copy(report(A),'Case report copied.');
+ if(a==='adddoc'){S.docs.push({name:'New document',cat:'Other reference',text:''});return render()}
+ if(a==='deldoc'){S.docs.splice(+b.dataset.i,1);save();return render()}
+ if(a==='savekb'){save();return say('Knowledge Base saved for this session.')}
+ if(a==='resetkb'){S.docs=defDocs();save();return render()}
+ if(a==='clrcases'){S.cases=[];S.cur=null;save();return say('Cases cleared.')}
+ if(a==='run1'){runTest(TESTS.find(t=>t.id===b.dataset.i));return render()}
+ if(a==='runall'){TESTS.forEach(runTest);return render()}
+ if(a==='repqa')return copy('QA REPORT\n'+TESTS.map(t=>{const r=S.tests.find(x=>x.id===t.id)||{st:'NOT RUN',a:'-'};return t.id+' | '+t.n+' | Expected: '+t.e+' | Actual: '+r.a+' | '+r.st}).join('\n'),'QA report copied.')});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('tr.click'))e.target.click()});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.id==='rep'){S.cur.reply=t.value;$('#qa').innerHTML=qaHtml(S.cur);$('#wc').textContent=wc(t.value);return}
+ if(t.dataset.d!=null)S.docs[+t.dataset.d][t.dataset.f]=t.value});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.d!=null)S.docs[+t.dataset.d][t.dataset.f]=t.value;
+ if(t.id==='up'&&t.files[0]){const f=t.files[0],r=new FileReader();r.onload=()=>{S.docs.push({name:f.name,cat:'Other reference',text:String(r.result)});render()};r.onerror=()=>say('Could not read file.');r.readAsText(f)}});
+render();
+</script></body></html>
